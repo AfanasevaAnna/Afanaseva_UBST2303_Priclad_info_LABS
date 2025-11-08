@@ -1,0 +1,31 @@
+{% load static %}
+<head>
+  <title>Django public blog — Архив</title>
+  <link rel="stylesheet" href="{% static 'css/article.css' %}">
+</head>
+<body class="archive">
+
+  <header class="top">
+    <div class="brand-pill">Django public blog</div>
+  </header>
+
+  <main class="container">
+    {% for post in posts %}
+      <article class="post">
+        <h2 class="post-title">
+          <a href="{% url 'get_article' article_id=post.id %}">{{ post.title }}</a>
+        </h2>
+
+        <div class="meta">
+          <div class="author">{{ post.author.username }}</div>
+          <div class="date">{{ post.created_date }}</div>
+        </div>
+
+        <p class="excerpt">{{ post.get_excerpt }}</p>
+      </article>
+    {% empty %}
+      <p>Пока статей нет.</p>
+    {% endfor %}
+  </main>
+</body>
+</html>

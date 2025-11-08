@@ -1,0 +1,32 @@
+{% load static %}
+<head>
+  <title>{{ post.title }} — Django public blog</title>
+  <link rel="stylesheet" href="{% static 'css/article.css' %}">
+</head>
+<body class="article">
+  <header class="top top--with-link">
+    <div class="brand-pill">Django public blog</div>
+    <a class="all-link" href="{% url 'archive' %}">Все статьи</a>
+  </header>
+
+  <main class="container">
+    <h1 class="post-title post-title--single">{{ post.title }}</h1>
+
+    <div class="meta">
+      <div class="author">{{ post.author.username }}</div>
+      <div class="date">{{ post.created_date }}</div>
+    </div>
+
+    <div class="content">
+      <p>{{ post.text }}</p>
+    </div>
+  </main>
+</body>
+</html>
+
+  <div class="back-button">
+      <a href="{% url 'archive' %}">← Вернуться ко всем статьям</a>
+    </div>
+  </main>
+</body>
+</html>

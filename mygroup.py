@@ -74,12 +74,11 @@ def filter_by_average(students, threshold):
     return result
 
 if __name__ == "__main__":
-    # 1) Вывод всех
+    
     print("ВСЕ СТУДЕНТЫ:")
     print_students(groupmates)
     print()
 
-    # 2) Просим у пользователя порог среднего балла и фильтруем
     try:
         value = float(input("Введите порог среднего балла (например, 4.0): ").replace(",", "."))
     except ValueError:
